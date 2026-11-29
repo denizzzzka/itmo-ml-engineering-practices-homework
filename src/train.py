@@ -8,17 +8,18 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import GroupShuffleSplit
 
-from src.get_data import DATA_PATH
+from src.prepare import OUTPUT as PREPARED_DATA_PATH
 
 SEED = 42
 ARTIFACTS_DIR = Path("artifacts")
 
 
 def main() -> None:
-    if not DATA_PATH.is_file():
-        raise SystemExit("Run uv run python -m src.get_data to download the dataset.")
+    if not PREPARED_DATA_PATH.is_file():
+        raise SystemExit("Run uv run --locked dvc pull prepare or dvc repro first.")
 
-    data = pd.read_csv(DATA_PATH, sep=";")
+    data = pd.read_csv(PREPARED_DATA_PATH)
+    print(f"Training data: {PREPARED_DATA_PATH} ({len(data)} rows)", flush=True)
     features = data.drop(columns="quality")
     target = data["quality"]
 

@@ -2,17 +2,17 @@
 
 ДЗ 1 и 2.
 
-## Установка и запуск ДЗ 1
+## Установка и обучение
 
 Должен быть установленный uv. Из корня репозитория выполните следующие команды.
 
 ```bash
 uv sync --locked
-uv run python -m src.get_data
-uv run python -m src.train
+uv run --locked dvc pull prepare
+uv run --locked python -m src.train
 ```
 
-Загрузчик сохраняет проверенный CSV. Обучение создаёт `artifacts/model.pkl` и `artifacts/metrics.json`. В JSON записаны MAE на отложенной выборке, размеры выборок и seed.
+Обучение читает подготовленный `data/processed/winequality.csv` и создаёт `artifacts/model.pkl` и `artifacts/metrics.json`. В JSON записаны MAE на отложенной выборке, размеры выборок и seed. Чтобы собрать таблицу с нуля, вместо `dvc pull prepare` выполните `uv run --locked dvc repro`.
 
 ## Проверка кода
 
