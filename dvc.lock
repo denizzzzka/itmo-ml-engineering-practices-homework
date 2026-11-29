@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   get_data:
-    cmd: uv run --locked python -m src.get_data --variant red
+    cmd: uv run --locked python -m src.get_data --variant red-and-white
     deps:
     - path: src/get_data.py
       hash: md5
@@ -9,21 +9,21 @@ stages:
       size: 1918
     params:
       params.yaml:
-        dataset_variant: red
+        dataset_variant: red-and-white
     outs:
     - path: data/raw
       hash: md5
-      md5: f1c1b2e69091b72538a1cf7cde3fbb70.dir
-      size: 84199
-      nfiles: 1
+      md5: f915efbc9aa1fc14335fbdbf859a890a.dir
+      size: 348625
+      nfiles: 2
   prepare:
     cmd: uv run --locked python -m src.prepare
     deps:
     - path: data/raw
       hash: md5
-      md5: f1c1b2e69091b72538a1cf7cde3fbb70.dir
-      size: 84199
-      nfiles: 1
+      md5: f915efbc9aa1fc14335fbdbf859a890a.dir
+      size: 348625
+      nfiles: 2
     - path: src/prepare.py
       hash: md5
       md5: 1a66a9948e39a105fcf62e92489c57e1
@@ -35,6 +35,6 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: 499c1fb8bd0955f73a6f29ece2be9646.dir
-      size: 91999
+      md5: a799aec32ebd11dfd7743823af714bbc.dir
+      size: 379241
       nfiles: 1
