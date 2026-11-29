@@ -1,0 +1,17 @@
+stages:
+  get_data:
+    cmd: uv run --locked python -m src.get_data --variant ${dataset_variant}
+    deps:
+      - src/get_data.py
+    params:
+      - dataset_variant
+    outs:
+      - data/raw
+  prepare:
+    cmd: uv run --locked python -m src.prepare
+    deps:
+      - src/prepare.py
+      - uv.lock
+      - data/raw
+    outs:
+      - data/processed

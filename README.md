@@ -1,8 +1,8 @@
 # itmo-ml-engineering-practices-homework
 
-ДЗ 1 курса.
+ДЗ 1 и 2.
 
-## Установка и запуск
+## Установка и запуск ДЗ 1
 
 Должен быть установленный uv. Из корня репозитория выполните следующие команды.
 
@@ -12,7 +12,7 @@ uv run python -m src.get_data
 uv run python -m src.train
 ```
 
-Загрузчик сохраняет проверенный CSV в `data/raw/winequality-red.csv`. Обучение создаёт `artifacts/model.pkl` и `artifacts/metrics.json`. В JSON записаны MAE на отложенной выборке, размеры выборок и seed.
+Загрузчик сохраняет проверенный CSV. Обучение создаёт `artifacts/model.pkl` и `artifacts/metrics.json`. В JSON записаны MAE на отложенной выборке, размеры выборок и seed.
 
 ## Проверка кода
 
@@ -23,10 +23,29 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
-Пока новые Python-файлы ещё вне индекса Git, их можно проверить явно командой `uv run pre-commit run --files src/__init__.py src/get_data.py src/train.py`.
+Пока новые Python-файлы вне индекса Git, их можно проверить явно командой `uv run pre-commit run --files src/__init__.py src/get_data.py src/prepare.py src/train.py`.
+
+## ДЗ 2. Подготовка и восстановление данных
+
+```bash
+uv sync --locked
+uv run --locked dvc repro
+uv run --locked dvc dag
+uv run --locked dvc status
+```
+
+`dvc repro` скачивает и проверяет CSV, затем собирает `data/processed/winequality.csv`. 
+
+* `red` - только красное вино.
+* `red-and-white` - красное и белое вино.
+
+После смены варианта в `params.yaml` необходимо запустить `dvc repro` снова.
+
+В проекте используется DVC remote `local`. После переключения на `data-v1` или `data-v2` команда `uv run --locked dvc pull` восстановит снимок из хранилища. Команда `uv run --locked dvc push` сохранит текущий снимок в remote.
 
 ## Датасет
 
-Используется Wine Quality. CSV скачивается напрямую с UCI без токена. Авторы набора — P. Cortez, A. Cerdeira, F. Almeida, T. Matos и J. Reis (2009). Лицензия — CC BY 4.0. [Карточка UCI](https://archive.ics.uci.edu/dataset/186/wine%2Bquality), [лицензия](https://creativecommons.org/licenses/by/4.0/), [исходный CSV](https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv).
+Используется Wine Quality. CSV скачивается напрямую с UCI без токена. 
 
-[Отчёт по ДЗ 1](reports/hw-1.md)
+- [Отчёт по ДЗ 1](reports/hw-1.md)
+- [Отчёт по ДЗ 2](reports/hw-2.md)
