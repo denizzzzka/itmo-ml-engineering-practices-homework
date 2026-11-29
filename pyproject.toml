@@ -1,0 +1,17 @@
+[project]
+name = "itmo-ml-engineering-practices-homework"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "pandas",
+    "scikit-learn",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "ruff",
+]
+
+[tool.ruff.lint]
+extend-select = ["I"]
