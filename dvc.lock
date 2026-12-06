@@ -30,8 +30,8 @@ stages:
       size: 1369
     - path: uv.lock
       hash: md5
-      md5: 85307ae6aa057c72bc183c4bed0ba515
-      size: 192053
+      md5: 795c62b9d040c0e12959498f0ced4e18
+      size: 261984
     outs:
     - path: data/processed
       hash: md5

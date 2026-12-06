@@ -1,6 +1,6 @@
 # itmo-ml-engineering-practices-homework
 
-ДЗ 1 и 2.
+ДЗ 1–3.
 
 ## Установка и обучение
 
@@ -23,7 +23,7 @@ uv run pre-commit install
 uv run pre-commit run --all-files
 ```
 
-Пока новые Python-файлы вне индекса Git, их можно проверить явно командой `uv run pre-commit run --files src/__init__.py src/get_data.py src/prepare.py src/train.py`.
+Новые Python-файлы до добавления в индекс можно проверить командой `uv run --locked pre-commit run --files src/train.py src/experiments.py`.
 
 ## ДЗ 2. Подготовка и восстановление данных
 
@@ -43,9 +43,36 @@ uv run --locked dvc status
 
 В проекте используется DVC remote `local`. После переключения на `data-v1` или `data-v2` команда `uv run --locked dvc pull` восстановит снимок из хранилища. Команда `uv run --locked dvc push` сохранит текущий снимок в remote.
 
+## ДЗ 3. Трекинг экспериментов
+
+Установка зависимостей и восстановление снимка `data-v2`.
+
+```bash
+uv sync --locked
+uv run --locked dvc pull prepare
+```
+
+На другой машине без локального DVC remote `uv run --locked dvc repro`. Для этого в `params.yaml` используется `dataset_variant: red-and-white`.
+
+MLflow.
+
+```bash
+mkdir -p .mlflow
+uv run --locked mlflow server \
+  --backend-store-uri sqlite:///.mlflow/tracking.db \
+  --artifacts-destination .mlflow/artifacts
+```
+
+Во втором терминале три варианта одной командой.
+
+```bash
+uv run --locked python -m src.experiments
+```
+
 ## Датасет
 
 Используется Wine Quality. CSV скачивается напрямую с UCI без токена. 
 
 - [Отчёт по ДЗ 1](reports/hw-1.md)
 - [Отчёт по ДЗ 2](reports/hw-2.md)
+- [Отчёт по ДЗ 3](reports/hw-3.md)

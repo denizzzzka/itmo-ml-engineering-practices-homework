@@ -14,30 +14,40 @@ SEED = 42
 ARTIFACTS_DIR = Path("artifacts")
 
 
+def split_data(
+    data: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+    features = data.drop(columns="quality")
+    target = data["quality"]
+    groups = features.groupby(list(features.columns), sort=False).ngroup()
+    splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=SEED)
+    train_rows, test_rows = next(splitter.split(features, groups=groups))
+    return (
+        features.iloc[train_rows],
+        features.iloc[test_rows],
+        target.iloc[train_rows],
+        target.iloc[test_rows],
+    )
+
+
 def main() -> None:
     if not PREPARED_DATA_PATH.is_file():
         raise SystemExit("Run uv run --locked dvc pull prepare or dvc repro first.")
 
     data = pd.read_csv(PREPARED_DATA_PATH)
     print(f"Training data: {PREPARED_DATA_PATH} ({len(data)} rows)", flush=True)
-    features = data.drop(columns="quality")
-    target = data["quality"]
-
-    # есть одинаковые по признакам, их в одну кучу (тесь/треин)
-    groups = features.groupby(list(features.columns), sort=False).ngroup()
-    splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=SEED)
-    train_rows, test_rows = next(splitter.split(features, groups=groups))
+    X_train, X_test, y_train, y_test = split_data(data)
 
     model = RandomForestRegressor(
         n_estimators=500, random_state=SEED, criterion="absolute_error"
     )
-    model.fit(features.iloc[train_rows], target.iloc[train_rows])
-    predictions = model.predict(features.iloc[test_rows])
-    mae = float(mean_absolute_error(target.iloc[test_rows], predictions))
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+    mae = float(mean_absolute_error(y_test, predictions))
     metrics = {
         "mae": mae,
-        "train_rows": len(train_rows),
-        "test_rows": len(test_rows),
+        "train_rows": len(X_train),
+        "test_rows": len(X_test),
         "seed": SEED,
     }
 
@@ -53,7 +63,7 @@ def main() -> None:
         model_file.replace(ARTIFACTS_DIR / model_file.name)
         metrics_file.replace(ARTIFACTS_DIR / metrics_file.name)
 
-    print(f"Train: {len(train_rows)} rows, test: {len(test_rows)} rows")
+    print(f"Train: {len(X_train)} rows, test: {len(X_test)} rows")
     print(f"Test MAE: {mae:.4f}")
     print("Saved artifacts/model.pkl and artifacts/metrics.json")
 
