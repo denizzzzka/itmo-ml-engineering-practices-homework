@@ -1,12 +1,25 @@
+---
 stages:
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/pipeline_train.py
+      - src/train.py
+      - src/prepare.py
+      - uv.lock
+      - data/processed
+      - artifacts/pipeline/model.pkl
+    metrics:
+      - artifacts/pipeline/metrics.json
   get_data:
     cmd: uv run --locked python -m src.get_data --variant ${dataset_variant}
     deps:
       - src/get_data.py
-    params:
-      - dataset_variant
     outs:
       - data/raw
+    params:
+      - dataset_variant
   prepare:
     cmd: uv run --locked python -m src.prepare
     deps:
@@ -15,3 +28,23 @@ stages:
       - data/raw
     outs:
       - data/processed
+  train:
+    cmd: >-
+      uv run --locked python -m src.pipeline_train
+      --n-estimators ${model.n_estimators}
+      --max-depth ${model.max_depth}
+      --criterion ${model.criterion}
+      --random-state ${model.random_state}
+    deps:
+      - src/pipeline_train.py
+      - src/train.py
+      - src/prepare.py
+      - uv.lock
+      - data/processed
+    outs:
+      - artifacts/pipeline/model.pkl
+    params:
+      - model.n_estimators
+      - model.max_depth
+      - model.criterion
+      - model.random_state

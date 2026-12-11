@@ -38,3 +38,76 @@ stages:
       md5: a799aec32ebd11dfd7743823af714bbc.dir
       size: 379241
       nfiles: 1
+  train:
+    cmd: uv run --locked python -m src.pipeline_train --n-estimators 500 
+      --max-depth 3 --criterion absolute_error --random-state 42
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: a799aec32ebd11dfd7743823af714bbc.dir
+      size: 379241
+      nfiles: 1
+    - path: src/pipeline_train.py
+      hash: md5
+      md5: a46f5d6bd40e1a93e36d63d454915ad5
+      size: 1816
+    - path: src/prepare.py
+      hash: md5
+      md5: 1a66a9948e39a105fcf62e92489c57e1
+      size: 1369
+    - path: src/train.py
+      hash: md5
+      md5: a78c2af67b2e41227b48cbad8d9a31ea
+      size: 2393
+    - path: uv.lock
+      hash: md5
+      md5: 795c62b9d040c0e12959498f0ced4e18
+      size: 261984
+    params:
+      params.yaml:
+        model.criterion: absolute_error
+        model.max_depth: 3
+        model.n_estimators: 500
+        model.random_state: 42
+    outs:
+    - path: artifacts/pipeline/model.pkl
+      hash: md5
+      md5: 165b4db36809b48371e264837bb1e9a1
+      size: 661642
+  evaluate:
+    cmd: uv run --locked python -m src.evaluate
+    deps:
+    - path: artifacts/pipeline/model.pkl
+      hash: md5
+      md5: 165b4db36809b48371e264837bb1e9a1
+      size: 661642
+    - path: data/processed
+      hash: md5
+      md5: a799aec32ebd11dfd7743823af714bbc.dir
+      size: 379241
+      nfiles: 1
+    - path: src/evaluate.py
+      hash: md5
+      md5: b79cfeafd6826a39b17399bd360ccd36
+      size: 1285
+    - path: src/pipeline_train.py
+      hash: md5
+      md5: a46f5d6bd40e1a93e36d63d454915ad5
+      size: 1816
+    - path: src/prepare.py
+      hash: md5
+      md5: 1a66a9948e39a105fcf62e92489c57e1
+      size: 1369
+    - path: src/train.py
+      hash: md5
+      md5: a78c2af67b2e41227b48cbad8d9a31ea
+      size: 2393
+    - path: uv.lock
+      hash: md5
+      md5: 795c62b9d040c0e12959498f0ced4e18
+      size: 261984
+    outs:
+    - path: artifacts/pipeline/metrics.json
+      hash: md5
+      md5: 987c9287253d49b9d2422786cfb2cd6d
+      size: 95

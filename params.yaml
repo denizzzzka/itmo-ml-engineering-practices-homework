@@ -1,1 +1,7 @@
+---
 dataset_variant: red-and-white
+model:
+  criterion: absolute_error
+  max_depth: 3
+  n_estimators: 500
+  random_state: 42
