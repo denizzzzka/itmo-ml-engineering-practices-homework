@@ -1,6 +1,6 @@
 # itmo-ml-engineering-practices-homework
 
-ДЗ 1–4.
+ДЗ 1–5.
 
 ## Установка и обучение
 
@@ -82,6 +82,27 @@ uv run --locked dvc metrics show
 
 Параметры находятся в блоке `model` файла `params.yaml`. Модель сохраняется в `artifacts/pipeline/model.pkl`, а MAE и размеры выборок в `artifacts/pipeline/metrics.json`.
 
+## ДЗ 5. CI для ML-проекта
+
+[Последний успешный пайплайн `main` (#3214107480)](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/pipelines/3214107480).
+
+`lint` проверяет код и форматирование, а `test` проверяет подготовленные данные `data-v2`, разбиение без пересечения одинаковых наборов признаков и короткое обучение. `smoke-train` запускает DVC-пайплайн после успешных проверок.
+
+Для локальной проверки из корня репозитория запустите те же команды с Python 3.13.
+
+```bash
+uv sync --locked
+uv run --locked ruff check src tests
+uv run --locked ruff format --check src tests
+uv run --locked dvc repro prepare
+uv run --locked python -m pytest -q
+uv run --locked dvc repro
+```
+
+`smoke-train` публикует параметры, метрики, модель и ссылку на задачу CI в эксперименте `wine-quality-hw5`. Адрес и токен MLflow берутся из переменных GitLab CI/CD `MLFLOW_TRACKING_URI` и `MLFLOW_TRACKING_TOKEN`. Файл `artifacts/pipeline/metrics.json` также доступен как артефакт [задачи `smoke-train`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/jobs/19087486809).
+
+В GitLab Model Registry зарегистрирована модель `wine-quality-rf` версии `0.1.0`. Она обучена на снимке Wine Quality `data-v2` с красным и белым вином. MAE на отложенной выборке составила `0.5006`.
+
 ## Датасет
 
 Используется Wine Quality. CSV скачивается напрямую с UCI без токена. 
@@ -90,3 +111,4 @@ uv run --locked dvc metrics show
 - [Отчёт по ДЗ 2](reports/hw-2.md)
 - [Отчёт по ДЗ 3](reports/hw-3.md)
 - [Отчёт по ДЗ 4](reports/hw-4.md)
+- [Отчёт по ДЗ 5](reports/hw-5.md)
