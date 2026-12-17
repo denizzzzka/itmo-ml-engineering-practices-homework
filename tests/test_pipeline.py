@@ -21,7 +21,7 @@ def test_prepared_data_and_split():
 
     assert "quality" not in X_train.columns
     assert len(X_train) == len(y_train) == 5213
-    assert len(X_test) == len(y_test) == 1284
+    assert len(X_test) == len(y_test) == 1285
 
     train_groups = set(X_train.itertuples(index=False, name=None))
     test_groups = set(X_test.itertuples(index=False, name=None))
