@@ -30,8 +30,8 @@ stages:
       size: 1369
     - path: uv.lock
       hash: md5
-      md5: 795c62b9d040c0e12959498f0ced4e18
-      size: 261984
+      md5: e70cfda3ad9075fb08ee7748172eba4b
+      size: 264320
     outs:
     - path: data/processed
       hash: md5
@@ -40,7 +40,7 @@ stages:
       nfiles: 1
   train:
     cmd: uv run --locked python -m src.pipeline_train --n-estimators 500 
-      --max-depth 3 --criterion absolute_error --random-state 42
+      --max-depth 4 --criterion absolute_error --random-state 42
     deps:
     - path: data/processed
       hash: md5
@@ -61,26 +61,26 @@ stages:
       size: 2393
     - path: uv.lock
       hash: md5
-      md5: 795c62b9d040c0e12959498f0ced4e18
-      size: 261984
+      md5: e70cfda3ad9075fb08ee7748172eba4b
+      size: 264320
     params:
       params.yaml:
         model.criterion: absolute_error
-        model.max_depth: 3
+        model.max_depth: 4
         model.n_estimators: 500
         model.random_state: 42
     outs:
     - path: artifacts/pipeline/model.pkl
       hash: md5
-      md5: 165b4db36809b48371e264837bb1e9a1
-      size: 661642
+      md5: 14ac0cb07118ddefbba287d9e2244942
+      size: 1222594
   evaluate:
     cmd: uv run --locked python -m src.evaluate
     deps:
     - path: artifacts/pipeline/model.pkl
       hash: md5
-      md5: 165b4db36809b48371e264837bb1e9a1
-      size: 661642
+      md5: 14ac0cb07118ddefbba287d9e2244942
+      size: 1222594
     - path: data/processed
       hash: md5
       md5: a799aec32ebd11dfd7743823af714bbc.dir
@@ -104,10 +104,10 @@ stages:
       size: 2393
     - path: uv.lock
       hash: md5
-      md5: 795c62b9d040c0e12959498f0ced4e18
-      size: 261984
+      md5: e70cfda3ad9075fb08ee7748172eba4b
+      size: 264320
     outs:
     - path: artifacts/pipeline/metrics.json
       hash: md5
-      md5: 987c9287253d49b9d2422786cfb2cd6d
+      md5: d9d6d7c6adc3c98f84645e63731cb785
       size: 95

@@ -12,6 +12,7 @@ dev = [
     "dvc",
     "mlflow>=3,<4",
     "pre-commit",
+    "pytest>=9.2.0",
     "ruff",
 ]
 
