@@ -84,9 +84,9 @@ uv run --locked dvc metrics show
 
 ## ДЗ 5. CI для ML-проекта
 
-[Последний успешный пайплайн `main` (#3214107480)](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/pipelines/3214107480).
+[Последний успешный пайплайн `main` (#3214455057)](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/pipelines/3214455057).
 
-`lint` проверяет код и форматирование, а `test` проверяет подготовленные данные `data-v2`, разбиение без пересечения одинаковых наборов признаков и короткое обучение. `smoke-train` запускает DVC-пайплайн после успешных проверок.
+`lint` проверяет код и форматирование. `test` проверяет данные `data-v2`, разбиение и короткое обучение. `smoke-train` запускает DVC-пайплайн после обеих проверок.
 
 Для локальной проверки из корня репозитория запустите те же команды с Python 3.13.
 
@@ -99,7 +99,7 @@ uv run --locked python -m pytest -q
 uv run --locked dvc repro
 ```
 
-`smoke-train` публикует параметры, метрики, модель и ссылку на задачу CI в эксперименте `wine-quality-hw5`. Адрес и токен MLflow берутся из переменных GitLab CI/CD `MLFLOW_TRACKING_URI` и `MLFLOW_TRACKING_TOKEN`. Файл `artifacts/pipeline/metrics.json` также доступен как артефакт [задачи `smoke-train`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/jobs/19087486809).
+`smoke-train` сохраняет модель и метрики в эксперименте `wine-quality-hw5`. Адрес и токен MLflow берутся из переменных GitLab CI/CD `MLFLOW_TRACKING_URI` и `MLFLOW_TRACKING_TOKEN`. Файл `artifacts/pipeline/metrics.json` можно скачать со страницы [последнего задания `smoke-train`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/jobs/19090258510).
 
 В GitLab Model Registry зарегистрирована модель `wine-quality-rf` версии `0.1.0`. Она обучена на снимке Wine Quality `data-v2` с красным и белым вином. MAE на отложенной выборке составила `0.5006`.
 
