@@ -1,6 +1,6 @@
 # itmo-ml-engineering-practices-homework
 
-ДЗ 1–5.
+ДЗ 1–6.
 
 ## Установка и обучение
 
@@ -8,11 +8,14 @@
 
 ```bash
 uv sync --locked
-uv run --locked dvc pull prepare
-uv run --locked python -m src.train
+uv run --locked dvc repro
+uv run --locked dvc metrics show
 ```
 
-Обучение читает подготовленный `data/processed/winequality.csv` и создаёт `artifacts/model.pkl` и `artifacts/metrics.json`. В JSON записаны MAE на отложенной выборке, размеры выборок и seed. Чтобы собрать только таблицу с нуля, выполните `uv run --locked dvc repro prepare`.
+DVC скачает и подготовит данные, обучит модель и посчитает MAE.
+Параметры находятся в `params.yaml`. Модель сохраняется в
+`artifacts/pipeline/model.pkl`, метрики - в
+`artifacts/pipeline/metrics.json`.
 
 ## Проверка кода
 
@@ -84,7 +87,7 @@ uv run --locked dvc metrics show
 
 ## ДЗ 5. CI для ML-проекта
 
-[Последний успешный пайплайн `main` (#3214455057)](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/pipelines/3214455057).
+[Последний успешный пайплайн `main`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/pipelines/3217904529).
 
 `lint` проверяет код и форматирование. `test` проверяет данные `data-v2`, разбиение и короткое обучение. `smoke-train` запускает DVC-пайплайн после обеих проверок.
 
@@ -99,9 +102,23 @@ uv run --locked python -m pytest -q
 uv run --locked dvc repro
 ```
 
-`smoke-train` сохраняет модель и метрики в эксперименте `wine-quality-hw5`. Адрес и токен MLflow берутся из переменных GitLab CI/CD `MLFLOW_TRACKING_URI` и `MLFLOW_TRACKING_TOKEN`. Файл `artifacts/pipeline/metrics.json` можно скачать со страницы [последнего задания `smoke-train`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/jobs/19090258510).
+`smoke-train` сохраняет модель и метрики в эксперименте `wine-quality-hw5`. Адрес и токен MLflow берутся из переменных GitLab CI/CD `MLFLOW_TRACKING_URI` и `MLFLOW_TRACKING_TOKEN`. Файл `artifacts/pipeline/metrics.json` можно скачать со страницы [последнего задания `smoke-train`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/jobs/19115640678).
 
 В GitLab Model Registry зарегистрирована модель `wine-quality-rf` версии `0.1.0`. Она обучена на снимке Wine Quality `data-v2` с красным и белым вином. MAE на отложенной выборке составила `0.5006`.
+
+## ДЗ 6. Документация проекта
+
+[Сайт Wine Quality](https://itmo-ml-engineering-practices-homework-e37cd3.gitlab.io/).
+
+После установки [Quarto 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) сайт можно собрать из корня проекта.
+
+```bash
+quarto render docs
+```
+
+В GitLab CI сайт собирается и публикуется через задание [`publish-docs`](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/jobs/19115640679).
+
+![Главная страница сайта](reports/assets/hw-6/home.png)
 
 ## Датасет
 
@@ -112,3 +129,4 @@ uv run --locked dvc repro
 - [Отчёт по ДЗ 3](reports/hw-3.md)
 - [Отчёт по ДЗ 4](reports/hw-4.md)
 - [Отчёт по ДЗ 5](reports/hw-5.md)
+- [Отчёт по ДЗ 6](reports/hw-6.md)
