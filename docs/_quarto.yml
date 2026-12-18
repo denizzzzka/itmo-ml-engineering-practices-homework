@@ -1,0 +1,21 @@
+---
+format:
+  html:
+    theme: darkly
+    toc: true
+    mermaid:
+      theme: dark
+lang: ru
+project:
+  output-dir: _site
+  type: website
+website:
+  navbar:
+    left:
+      - href: index.qmd
+        text: Задача и данные
+      - href: getting-started.qmd
+        text: Установка и запуск
+      - href: results.qmd
+        text: Результаты
+  title: Wine Quality

@@ -4,3 +4,5 @@ __pycache__/
 /artifacts/
 .env
 /.mlflow/
+/docs/_site/
+/docs/.quarto/

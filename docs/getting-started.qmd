@@ -1,0 +1,40 @@
+---
+title: "Установка и запуск"
+---
+
+Нужны [Git](https://git-scm.com/), [Python 3.13](https://www.python.org/downloads/release/python-3130/) и [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Для первоначальной загрузки Wine Quality нужен доступ к UCI.
+
+## Установка
+
+```bash
+git clone https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework.git
+cd itmo-ml-engineering-practices-homework
+uv sync --locked
+```
+
+## Обучение и оценка
+
+```bash
+uv run --locked dvc repro
+uv run --locked dvc metrics show
+```
+
+DVC скачает и подготовит данные, обучит модель и посчитает MAE.
+Параметры находятся в `params.yaml`. Модель сохраняется в
+`artifacts/pipeline/model.pkl`, метрики - в
+`artifacts/pipeline/metrics.json`.
+
+Для текущей конфигурации ожидаемое MAE около 0.5006.
+
+## Проверки
+
+```bash
+uv run --locked ruff check src tests
+uv run --locked ruff format --check src tests
+uv run --locked python -m pytest -q
+```
+
+Перед pytest должна быть выполнена подготовка данных.
+
+[Результаты экспериментов](results.qmd).

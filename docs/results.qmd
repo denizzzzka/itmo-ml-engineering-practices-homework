@@ -1,0 +1,32 @@
+---
+title: "Результаты экспериментов"
+---
+
+## Сравнение моделей
+
+Все эксперименты проведены на снимке Wine Quality `data-v2`,
+на одном разбиении с seed 42 и критерием `absolute_error`. Эксперименты - результаты экспериментов ДЗ 3 дополненые результатом ДЗ 4.
+
+| Запуск | Число деревьев | Максимальная глубина | Что изменили | MAE |
+|---|---:|---|---|---:|
+| baseline | 500 | Без ограничения | Базовая модель | 0.5196 |
+| fewer_trees | 10 | Без ограничения | Меньше деревьев | 0.5495 |
+| shallower | 500 | 3 | Ограничение на глубину | 0.5046 |
+| depth_4 (ДЗ 4) | 500 | 4 | Увеличение глубины | **0.5006** |
+
+## Итоговая модель
+
+В ДЗ 4 при глубине 4 получили MAE 0.5006. В ДЗ 5 эта конфигурация зарегистрирована как
+`wine-quality-rf` версии `0.1.0` в [GitLab Model Registry](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/ml/models/3009472?first=30&orderBy=created_at&sort=desc#/versions) .
+
+```{mermaid}
+%%| fig-cap: "MAE на test для экспериментов"
+xychart-beta
+    x-axis ["baseline", "fewer_trees", "shallower", "v0.1.0"]
+    y-axis "MAE" 0 --> 0.6
+    bar [0.5196, 0.5495, 0.5046, 0.5006]
+```
+
+Источники результатов - [отчет ДЗ 3](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/blob/main/reports/hw-3.md),
+[отчет ДЗ 4](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/blob/main/reports/hw-4.md)
+и [отчет ДЗ 5](https://gitlab.com/denizzzzka/itmo-ml-engineering-practices-homework/-/blob/main/reports/hw-5.md).

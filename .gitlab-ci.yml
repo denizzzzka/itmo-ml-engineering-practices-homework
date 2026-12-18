@@ -9,6 +9,15 @@ lint:
     - uv run --locked ruff check src tests
     - uv run --locked ruff format --check src tests
   stage: verify
+publish-docs:
+  before_script: []
+  image: ghcr.io/quarto-dev/quarto:1.11.9
+  pages:
+    publish: docs/_site
+  script:
+    - quarto --version
+    - quarto render docs
+  stage: deploy
 smoke-train:
   artifacts:
     paths:
@@ -21,6 +30,7 @@ smoke-train:
 stages:
   - verify
   - train
+  - deploy
 test:
   script:
     - uv run --locked dvc repro prepare
